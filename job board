@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Job Board</title>
+    <style>
+        body{
+            font-family: Arial;
+            background:#f4f4f4;
+            text-align:center;
+        }
+        h1{
+            background:#007bff;
+            color:white;
+            padding:15px;
+        }
+        .job{
+            background:white;
+            width:60%;
+            margin:20px auto;
+            padding:20px;
+            border-radius:10px;
+            box-shadow:0 0 10px gray;
+        }
+        button{
+            background:green;
+            color:white;
+            padding:10px 20px;
+            border:none;
+            border-radius:5px;
+            cursor:pointer;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Job Board</h1>
+
+<h2>Featured Jobs</h2>
+
+<div class="job">
+    <h3>Python Developer</h3>
+    <p>Company: ABC Technologies</p>
+    <p>Location: Hyderabad</p>
+    <button onclick="applyJob()">Apply</button>
+</div>
+
+<div class="job">
+    <h3>Web Developer</h3>
+    <p>Company: XYZ Solutions</p>
+    <p>Location: Bangalore</p>
+    <button onclick="applyJob()">Apply</button>
+</div>
+
+<script>
+function applyJob(){
+    alert("Application Submitted Successfully!");
+}
+</script>
+
+</body>
+</html>
