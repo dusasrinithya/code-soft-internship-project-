@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Online Quiz Maker</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background:#f4f4f4;
+    margin:0;
+    padding:20px;
+}
+.container{
+    max-width:700px;
+    margin:auto;
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,0.2);
+}
+h1,h2{
+    text-align:center;
+}
+input{
+    width:100%;
+    padding:10px;
+    margin:8px 0;
+    box-sizing:border-box;
+}
+button{
+    padding:10px 20px;
+    background:blue;
+    color:white;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+}
+button:hover{
+    background:darkblue;
+}
+.option{
+    display:block;
+    margin:6px 0;
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+<h1>Online Quiz Maker</h1>
+
+<h2>Create Question</h2>
+
+<input type="text" id="question" placeholder="Enter Question">
+
+<input type="text" id="op1" placeholder="Option 1">
+<input type="text" id="op2" placeholder="Option 2">
+<input type="text" id="op3" placeholder="Option 3">
+<input type="text" id="op4" placeholder="Option 4">
+
+<input type="number" id="correct" min="1" max="4" placeholder="Correct Option (1-4)">
+
+<button onclick="addQuestion()">Add Question</button>
+
+<hr>
+
+<h2>Take Quiz</h2>
+
+<div id="quiz"></div>
+
+<button onclick="submitQuiz()">Submit Quiz</button>
+
+<h2 id="result"></h2>
+
+</div>
+
+<script>
+
+let quiz = [];
+
+function addQuestion(){
+
+    let question = document.getElementById("question").value.trim();
+
+    let options = [
+        document.getElementById("op1").value.trim(),
+        document.getElementById("op2").value.trim(),
+        document.getElementById("op3").value.trim(),
+        document.getElementById("op4").value.trim()
+    ];
+
+    let correct = parseInt(document.getElementById("correct").value) - 1;
+
+    if(question==""){
+        alert("Enter Question");
+        return;
+    }
+
+    for(let i=0;i<4;i++){
+        if(options[i]==""){
+            alert("Enter all options");
+            return;
+        }
+    }
+
+    if(correct<0 || correct>3){
+        alert("Correct option must be between 1 and 4");
+        return;
+    }
+
+    quiz.push({
+        question:question,
+        options:options,
+        correct:correct
+    });
+
+    displayQuiz();
+
+    document.getElementById("question").value="";
+    document.getElementById("op1").value="";
+    document.getElementById("op2").value="";
+    document.getElementById("op3").value="";
+    document.getElementById("op4").value="";
+    document.getElementById("correct").value="";
+}
+
+function displayQuiz(){
+
+    let html="";
+
+    for(let i=0;i<quiz.length;i++){
+
+        html += "<h3>"+(i+1)+". "+quiz[i].question+"</h3>";
+
+        for(let j=0;j<quiz[i].options.length;j++){
+
+            html +=
+            "<label class='option'>" +
+            "<input type='radio' name='q"+i+"' value='"+j+"'> " +
+            quiz[i].options[j] +
+            "</label>";
+
+        }
+    }
+
+    document.getElementById("quiz").innerHTML = html;
+}
+
+function submitQuiz(){
+
+    if(quiz.length==0){
+        alert("No questions available.");
+        return;
+    }
+
+    let score=0;
+
+    for(let i=0;i<quiz.length;i++){
+
+        let answer=document.querySelector("input[name='q"+i+"']:checked");
+
+        if(answer && parseInt(answer.value)==quiz[i].correct){
+            score++;
+        }
+
+    }
+
+    document.getElementById("result").innerHTML =
+    "Your Score: " + score + " / " + quiz.length;
+}
+
+</script>
+
+</body>
+</html>
